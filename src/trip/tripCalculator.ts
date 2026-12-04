@@ -15,6 +15,8 @@ export interface TripState {
   currentSpeedKmh: number;
   fuelEstimateLper100km: number;
   peakRpm: number;
+  /** Mean engine speed across frames in the current trip. */
+  averageRpm: number;
   averageLoadPercent: number;
 }
 
@@ -25,6 +27,7 @@ export class TripCalculator {
   private accumulatedLitres: number = 0;
   private peakRpm: number = 0;
   private loadSum: number = 0;
+  private rpmSum: number = 0;
   private frameCount: number = 0;
   private currentSpeedKmh: number = 0;
 
@@ -39,6 +42,7 @@ export class TripCalculator {
       this.lastTimestamp = frame.timestamp;
       this.frameCount = 1;
       this.loadSum = frame.loadPercent;
+      this.rpmSum = frame.rpm;
       this.peakRpm = frame.rpm;
     } else {
       const dtMs = frame.timestamp - this.lastTimestamp!;
@@ -55,6 +59,7 @@ export class TripCalculator {
       this.lastTimestamp = frame.timestamp;
       this.frameCount += 1;
       this.loadSum += frame.loadPercent;
+      this.rpmSum += frame.rpm;
 
       if (frame.rpm > this.peakRpm) {
         this.peakRpm = frame.rpm;
@@ -71,6 +76,7 @@ export class TripCalculator {
     this.accumulatedLitres = 0;
     this.peakRpm = 0;
     this.loadSum = 0;
+    this.rpmSum = 0;
     this.currentSpeedKmh = 0;
     this.frameCount = 0;
   }
@@ -94,6 +100,8 @@ export class TripCalculator {
     const averageLoadPercent =
       this.frameCount === 0 ? 0 : this.loadSum / this.frameCount;
 
+    const averageRpm = this.frameCount === 0 ? 0 : this.rpmSum / this.frameCount;
+
     return {
       distanceKm: this.distanceKm,
       elapsedSeconds,
@@ -101,6 +109,7 @@ export class TripCalculator {
       currentSpeedKmh: this.currentSpeedKmh,
       fuelEstimateLper100km,
       peakRpm: this.peakRpm,
+      averageRpm,
       averageLoadPercent,
     };
   }

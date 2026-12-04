@@ -1,9 +1,7 @@
+import { Dashboard } from './ui/Dashboard';
+
 function App() {
-  return (
-    <div className="app">
-      <h1>Retro Trip Computer</h1>
-    </div>
-  )
+  return <Dashboard />;
 }
 
-export default App
+export default App;
