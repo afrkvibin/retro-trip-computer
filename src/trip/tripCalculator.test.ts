@@ -115,4 +115,37 @@ describe('TripCalculator', () => {
     expect(elapsedSeconds).toBeGreaterThan(0);
     expect(averageSpeedKmh).toBeCloseTo(distanceKm / (elapsedSeconds / 3600), 9);
   });
+
+  // maxSpeedKmh: records the highest speed seen across frames
+  it('maxSpeedKmh: is 0 before any frames', () => {
+    expect(calc.getState().maxSpeedKmh).toBe(0);
+  });
+
+  it('maxSpeedKmh: equals the speed of the single frame processed', () => {
+    const state = calc.processFrame(makeFrame(0, 80));
+    expect(state.maxSpeedKmh).toBe(80);
+  });
+
+  it('maxSpeedKmh: tracks the peak across frames with varying speeds', () => {
+    calc.processFrame(makeFrame(0, 60));
+    calc.processFrame(makeFrame(500, 120));
+    calc.processFrame(makeFrame(1000, 90));
+    const state = calc.processFrame(makeFrame(1500, 45));
+    expect(state.maxSpeedKmh).toBe(120);
+  });
+
+  it('maxSpeedKmh: resets to 0 after reset()', () => {
+    calc.processFrame(makeFrame(0, 60));
+    calc.processFrame(makeFrame(500, 130));
+    calc.reset();
+    expect(calc.getState().maxSpeedKmh).toBe(0);
+  });
+
+  it('maxSpeedKmh: accumulates correctly after reset and re-use', () => {
+    calc.processFrame(makeFrame(0, 100));
+    calc.reset();
+    calc.processFrame(makeFrame(0, 70));
+    const state = calc.processFrame(makeFrame(500, 85));
+    expect(state.maxSpeedKmh).toBe(85);
+  });
 });

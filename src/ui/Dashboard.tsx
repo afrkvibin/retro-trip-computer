@@ -212,6 +212,7 @@ export function Dashboard() {
             <ReadoutCell label="DIST" value={distance.value} unit={distance.unit} />
             <ReadoutCell label="TIME" value={formatElapsed(trip.elapsedSeconds)} />
             <ReadoutCell label="AVG SPD" value={formatSpeed(trip.averageSpeedKmh, units)} unit={unitSpeed} />
+            <ReadoutCell label="MAX SPD" value={formatSpeed(trip.maxSpeedKmh, units)} unit={unitSpeed} />
             <ReadoutCell label="SPD" value={formatSpeed(trip.currentSpeedKmh, units)} unit={unitSpeed} />
             <ReadoutCell label="FUEL" value={fuel.value} unit={fuel.unit} />
           </div>

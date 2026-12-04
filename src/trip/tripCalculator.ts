@@ -13,6 +13,7 @@ export interface TripState {
   elapsedSeconds: number;
   averageSpeedKmh: number;
   currentSpeedKmh: number;
+  maxSpeedKmh: number;
   fuelEstimateLper100km: number;
   peakRpm: number;
   /** Mean engine speed across frames in the current trip. */
@@ -26,6 +27,7 @@ export class TripCalculator {
   private distanceKm: number = 0;
   private accumulatedLitres: number = 0;
   private peakRpm: number = 0;
+  private maxSpeedKmh: number = 0;
   private loadSum: number = 0;
   private rpmSum: number = 0;
   private frameCount: number = 0;
@@ -35,6 +37,9 @@ export class TripCalculator {
 
   processFrame(frame: Frame): TripState {
     this.currentSpeedKmh = frame.speedKmh;
+    if (frame.speedKmh > this.maxSpeedKmh) {
+      this.maxSpeedKmh = frame.speedKmh;
+    }
 
     if (this.referenceTimestamp === null) {
       // First frame: set reference timestamp, no distance delta
@@ -75,6 +80,7 @@ export class TripCalculator {
     this.distanceKm = 0;
     this.accumulatedLitres = 0;
     this.peakRpm = 0;
+    this.maxSpeedKmh = 0;
     this.loadSum = 0;
     this.rpmSum = 0;
     this.currentSpeedKmh = 0;
@@ -107,6 +113,7 @@ export class TripCalculator {
       elapsedSeconds,
       averageSpeedKmh,
       currentSpeedKmh: this.currentSpeedKmh,
+      maxSpeedKmh: this.maxSpeedKmh,
       fuelEstimateLper100km,
       peakRpm: this.peakRpm,
       averageRpm,

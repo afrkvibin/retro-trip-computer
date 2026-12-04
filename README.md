@@ -9,7 +9,7 @@ A 1990s-inspired car trip computer for the Kiroween 2026 hackathon (Resurrection
 - Retro LCD dashboard: segmented bar gauges, a dot-matrix message line, and green or amber phosphor
 - Demo mode plays a 10-minute sample drive at 2 Hz — no car, no adapter, and no API key
 - Live mode connects to an ELM327 Bluetooth adapter in Chrome (Web Bluetooth)
-- Trip computer: distance, elapsed time, average speed, current speed, and a fuel-use estimate
+- Trip computer: distance, elapsed time, average speed, max speed, current speed, and a fuel-use estimate
 - Metric units by default, with an imperial toggle (mph, miles, °F, mpg)
 - Driving-style and engine-sound (NVH) tips from a local rule engine (idle, high RPM, harsh throttle, warm-up, cruise), labelled offline. The public demo does not ask for an API key. Set `VITE_LLM_API_KEY` only if you also want the LLM coach; without it the app never calls the network
 

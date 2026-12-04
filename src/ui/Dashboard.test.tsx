@@ -56,15 +56,16 @@ async function mountDashboard(ui: React.ReactElement = <Dashboard />) {
 }
 
 describe('Dashboard', () => {
-  it('renders six gauges, five trip readouts, and the insights placeholder', async () => {
+  it('renders six gauges, six trip readouts, and the insights placeholder', async () => {
     await mountDashboard();
 
     expect(screen.getByText('SPEED')).toBeInTheDocument();
     expect(screen.getAllByTestId('bar-gauge')).toHaveLength(6);
-    expect(screen.getAllByTestId('readout-cell')).toHaveLength(5);
+    expect(screen.getAllByTestId('readout-cell')).toHaveLength(6);
     expect(screen.getByText('DIST')).toBeInTheDocument();
     expect(screen.getByText('TIME')).toBeInTheDocument();
     expect(screen.getByText('AVG SPD')).toBeInTheDocument();
+    expect(screen.getByText('MAX SPD')).toBeInTheDocument();
     expect(screen.getByText('SPD')).toBeInTheDocument();
     const trip = screen.getByRole('region', { name: 'Trip computer' });
     expect(within(trip).getByText('FUEL')).toBeInTheDocument();
@@ -109,7 +110,7 @@ describe('Dashboard', () => {
     expect(screen.getByTestId('load-error')).toHaveTextContent(/SAMPLE DRIVE UNAVAILABLE/i);
   });
 
-  it('fits six gauges and five readouts in a 1280×720 viewport without horizontal overflow', async () => {
+  it('fits six gauges and six readouts in a 1280×720 viewport without horizontal overflow', async () => {
     await mountDashboard(
       <div data-testid="viewport" style={{ width: '1280px', height: '720px', overflow: 'auto' }}>
         <Dashboard />
@@ -119,7 +120,7 @@ describe('Dashboard', () => {
     const dashboard = screen.getByTestId('dashboard');
 
     expect(dashboard.querySelectorAll('[data-testid="bar-gauge"]')).toHaveLength(6);
-    expect(dashboard.querySelectorAll('[data-testid="readout-cell"]')).toHaveLength(5);
+    expect(dashboard.querySelectorAll('[data-testid="readout-cell"]')).toHaveLength(6);
     expect(dashboard).toHaveClass('dashboard');
     expect(css).toMatch(/\.dashboard\s*\{[^}]*width:\s*100%/);
     expect(css).toMatch(/\.dashboard\s*\{[^}]*overflow:\s*hidden/);
