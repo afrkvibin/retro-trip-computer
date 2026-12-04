@@ -23,9 +23,7 @@ export function InsightsPanel({ apiKeyConfigured = hasLlmApiKey() }: InsightsPan
           <li key={`${tip}-${index}`}>{tip}</li>
         ))}
       </ol>
-      {!apiKeyConfigured ? (
-        <p className="insights__placeholder">Add a VITE_LLM_API_KEY to enable insights</p>
-      ) : (
+      {apiKeyConfigured && (
         <>
           <button
             type="button"
