@@ -11,7 +11,7 @@ A 1990s-inspired car trip computer for the Kiroween 2026 hackathon (Resurrection
 - Live mode connects to an ELM327 Bluetooth adapter in Chrome (Web Bluetooth)
 - Trip computer: distance, elapsed time, average speed, current speed, and a fuel-use estimate
 - Metric units by default, with an imperial toggle (mph, miles, °F, mpg)
-- Driving-style and engine-sound (NVH) tips. Without a key the panel runs a local rule engine (idle, high RPM, harsh throttle, warm-up, cruise) labelled offline. With `VITE_LLM_API_KEY` the same panel can also ask the LLM, and it never calls the network when the key is missing
+- Driving-style and engine-sound (NVH) tips from a local rule engine (idle, high RPM, harsh throttle, warm-up, cruise), labelled offline. The public demo does not ask for an API key. Set `VITE_LLM_API_KEY` only if you also want the LLM coach; without it the app never calls the network
 
 ## How to run
 

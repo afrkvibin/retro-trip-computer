@@ -17,7 +17,7 @@ describe('InsightsPanel', () => {
     render(<InsightsPanel apiKeyConfigured={false} />);
     expect(screen.getByTestId('offline-label')).toHaveTextContent('OFFLINE / LOCAL');
     expect(screen.getByTestId('offline-tips')).toHaveTextContent('COLLECTING TRIP DATA.');
-    expect(screen.getByText('Add a VITE_LLM_API_KEY to enable insights')).toBeInTheDocument();
+    expect(screen.queryByText(/VITE_LLM_API_KEY/)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /get insights/i })).not.toBeInTheDocument();
   });
 

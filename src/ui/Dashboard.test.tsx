@@ -69,7 +69,8 @@ describe('Dashboard', () => {
     const trip = screen.getByRole('region', { name: 'Trip computer' });
     expect(within(trip).getByText('FUEL')).toBeInTheDocument();
     expect(within(trip).getByText('L/100km')).toBeInTheDocument();
-    expect(screen.getByText('Add a VITE_LLM_API_KEY to enable insights')).toBeInTheDocument();
+    expect(screen.getByTestId('offline-label')).toHaveTextContent('OFFLINE / LOCAL');
+    expect(screen.queryByText(/VITE_LLM_API_KEY/)).not.toBeInTheDocument();
     expect(screen.getAllByText('036').length).toBeGreaterThan(0);
   });
 
@@ -124,6 +125,8 @@ describe('Dashboard', () => {
     expect(css).toMatch(/\.dashboard\s*\{[^}]*overflow:\s*hidden/);
     expect(css).not.toMatch(/text-overflow:\s*ellipsis/);
     expect(css).toMatch(/@media \(max-width: 520px\)[\s\S]*\.bottom\s*\{[^}]*grid-template-columns:\s*1fr/);
+    expect(css).toMatch(/list-style-position:\s*inside/);
+    expect(css).toMatch(/@media \(max-width: 520px\)[\s\S]*\.gauge\s*\{[^}]*justify-content:\s*flex-start/);
     expect(css).not.toMatch(/min-width:\s*1[3-9]\d\dpx/);
 
     const viewportWidth = viewport.clientWidth || 1280;

@@ -198,7 +198,7 @@ Build the app in discrete layers, each compilable and testable in isolation: pro
     - Leave the 1280×720 grid unchanged
   - [x] 12.2 Add a deterministic offline insights engine
     - Rule tips for high-RPM share, lugging, harsh throttle, idle time, coolant warm-up, and cruise efficiency, labelled OFFLINE / LOCAL
-    - Call the LLM only when `VITE_LLM_API_KEY` is set; still show the key hint and do not fetch without it
+    - Call the LLM only when `VITE_LLM_API_KEY` is set. Without a key, show the offline tips and do not fetch or ask for a key
     - Unit tests plus a fast-check property test for tip shape and the share rules
 
 ## Notes
