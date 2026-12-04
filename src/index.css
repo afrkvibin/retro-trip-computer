@@ -403,11 +403,10 @@ input {
 }
 
 .readout__value {
+  flex: 0 0 auto;
   font-size: clamp(1.05rem, 2.6vh, 1.45rem);
   letter-spacing: 0.06em;
   text-shadow: var(--phosphor-glow);
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -415,6 +414,13 @@ input {
   color: var(--phosphor-dim);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
+}
+
+.insights__badge {
+  margin: 0;
+  color: var(--phosphor);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
 }
 
 .insights__placeholder,
@@ -465,9 +471,74 @@ input {
     grid-template-columns: 1fr;
   }
 
-  .bottom,
   .gauges {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Phones (~360–430px): stack the trip and insights panels and show every digit. */
+@media (max-width: 520px) {
+  body,
+  #root {
+    height: auto;
+    min-height: 100%;
+    overflow: auto;
+  }
+
+  #root {
+    padding: 8px;
+  }
+
+  .dashboard {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    overflow: visible;
+  }
+
+  .gauge__digits {
+    font-size: 1.25rem;
+  }
+
+  .readout__label {
+    flex-basis: 7.2ch;
+    letter-spacing: 0.06em;
+  }
+
+  .readout__value {
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+  }
+
+  .message-line {
+    height: auto;
+    min-height: 34px;
+  }
+
+  .message-line__text.is-scrolling {
+    display: block;
+    width: auto;
+    padding-left: 1ch;
+    white-space: normal;
+    animation: none;
+  }
+
+  .message-line__text.is-scrolling span[aria-hidden='true'] {
+    display: none;
+  }
+
+  .controls__hint {
+    margin-left: 0;
+    width: 100%;
   }
 }
 

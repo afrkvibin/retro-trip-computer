@@ -13,8 +13,10 @@ afterEach(() => {
 });
 
 describe('InsightsPanel', () => {
-  it('shows a placeholder and no request button when the API key is absent', () => {
+  it('shows offline tips and no request button when the API key is absent', () => {
     render(<InsightsPanel apiKeyConfigured={false} />);
+    expect(screen.getByTestId('offline-label')).toHaveTextContent('OFFLINE / LOCAL');
+    expect(screen.getByTestId('offline-tips')).toHaveTextContent('COLLECTING TRIP DATA.');
     expect(screen.getByText('Add a VITE_LLM_API_KEY to enable insights')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /get insights/i })).not.toBeInTheDocument();
   });
