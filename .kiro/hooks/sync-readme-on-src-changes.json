@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Sync README on src changes",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "agent",
+        "prompt": "If user-facing behavior changed, update the Features and How to run sections in README.md"
+      },
+      "matcher": "src/.*\\.tsx?$",
+      "enabled": true
+    }
+  ]
+}

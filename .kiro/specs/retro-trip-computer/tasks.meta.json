@@ -1,0 +1,470 @@
+{
+  "pbtResults": {
+    "2.3 Write property test for PID Parser round-trip (Property 1)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796319664934
+    },
+    "2.4 Write property test for PID Parser error handling (Property 2)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796325348563
+    },
+    "3.3 Write property test for trip distance accumulation (Property 3)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796325866660
+    },
+    "3.4 Write property test for Trip Calculator reset invariant (Property 4)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796326008845
+    },
+    "3.5 Write property test for average speed consistency (Property 5)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796326074811
+    }
+  },
+  "executionHistory": {
+    "1. Scaffold the project and configure tooling": [
+      {
+        "executionId": "a6ad7c8a-40dc-4415-a300-643fb5f1e55f",
+        "chatSessionId": "sess_2797009d-c424-4092-93b4-cc93ca59f39d",
+        "timestamp": 1796316934516
+      },
+      {
+        "executionId": "a6ad7c8a-40dc-4415-a300-643fb5f1e55f",
+        "chatSessionId": "sess_2797009d-c424-4092-93b4-cc93ca59f39d",
+        "timestamp": 1796317264989
+      }
+    ],
+    "2.1 Create `src/obd/pidParser.ts` with `PIDCode`, `ParseSuccess`, `ParseError`, `ParseResult` types": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317482826
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317490298
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317611406
+      }
+    ],
+    "2.2 Write unit tests for `pidParser.ts`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317482990
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317613957
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796325583749
+      }
+    ],
+    "2.3 Write property test for PID Parser round-trip (Property 1)": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317483085
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317617000
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796325586072
+      }
+    ],
+    "2.4 Write property test for PID Parser error handling (Property 2)": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317483181
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317619459
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796325588206
+      }
+    ],
+    "3.1 Create `src/trip/tripCalculator.ts` with `Frame` and `TripState` interfaces and `TripCalculator` class": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317483280
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317621798
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796325590524
+      }
+    ],
+    "3.2 Write unit tests for `tripCalculator.ts`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317483362
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796325593122
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796326081439
+      }
+    ],
+    "3.3 Write property test for trip distance accumulation (Property 3)": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317483448
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796325595237
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796326083659
+      }
+    ],
+    "3.4 Write property test for Trip Calculator reset invariant (Property 4)": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317483524
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796325597256
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796326085863
+      }
+    ],
+    "3.5 Write property test for average speed consistency (Property 5)": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317483620
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796325599491
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796326088141
+      }
+    ],
+    "4. Checkpoint — Logic layer complete": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317483744
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796326093316
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796328109773
+      }
+    ],
+    "5.1 Create `src/insights/assembler.ts`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317483837
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796328112579
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368216686
+      },
+      {
+        "executionId": "a82957a2-2dcb-4b8d-aab0-f80781646923",
+        "chatSessionId": "sess_9909f51e-e6f2-4d13-8966-c28bc683b46d",
+        "timestamp": 1796368233527
+      }
+    ],
+    "5.2 Write unit tests for `assembler.ts`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317483918
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368216835
+      }
+    ],
+    "5.3 Write property test for insights assembler field completeness (Property 6)": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317483996
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368216967
+      }
+    ],
+    "5.4 Create `src/insights/llmClient.ts`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317484085
+      },
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796328114929
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217057
+      },
+      {
+        "executionId": "a82957a2-2dcb-4b8d-aab0-f80781646923",
+        "chatSessionId": "sess_9909f51e-e6f2-4d13-8966-c28bc683b46d",
+        "timestamp": 1796368233890
+      }
+    ],
+    "6.1 Create `src/store/appStore.ts`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317484170
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217134
+      }
+    ],
+    "6.2 Create the sample drive JSON and `src/demo/demoPlayer.ts`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317484252
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217209
+      }
+    ],
+    "7. Implement the OBD Manager": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317484330
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217282
+      }
+    ],
+    "8.1 Set up global styles in `src/index.css`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317484421
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217365
+      }
+    ],
+    "8.2 Create `src/ui/BarGauge.tsx`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317484499
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217441
+      }
+    ],
+    "8.3 Create `src/ui/ReadoutCell.tsx`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317484586
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217509
+      }
+    ],
+    "8.4 Create `src/ui/MessageLine.tsx`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317484673
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217592
+      }
+    ],
+    "8.5 Create `src/ui/InsightsPanel.tsx`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317484746
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217732
+      }
+    ],
+    "8.6 Create `src/ui/Dashboard.tsx`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317484829
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217817
+      }
+    ],
+    "8.7 Write smoke tests for UI components": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317484927
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217893
+      }
+    ],
+    "9. Checkpoint — UI components complete": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317485016
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368217982
+      }
+    ],
+    "10.1 Update `src/main.tsx` and `src/App.tsx`": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317485109
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368218073
+      }
+    ],
+    "10.2 Write a Vitest integration test for demo playback": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317485207
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368218154
+      }
+    ],
+    "10.3 Verify 1280×720 layout constraint": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317485313
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368218242
+      }
+    ],
+    "11. Final checkpoint — Full suite green": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796317485435
+      },
+      {
+        "executionId": "055dc006-4ce4-4dc5-b6d9-2617e00063fd",
+        "chatSessionId": "sess_ab8de682-2239-44ae-8df2-96382320049b",
+        "timestamp": 1796368218375
+      }
+    ],
+    "2. Implement the PID Parser": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796325588324
+      }
+    ],
+    "3. Implement the Trip Calculator": [
+      {
+        "executionId": "259ec944-c406-411a-bd5c-8d6203a312e5",
+        "chatSessionId": "sess_c56a4d95-4c98-4397-9ea1-b75f3c92ef12",
+        "timestamp": 1796326088271
+      }
+    ]
+  }
+}

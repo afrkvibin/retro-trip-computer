@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify build after each task",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "agent",
+        "prompt": "Run npm test and npm run build to verify nothing is broken after this task, and fix any errors."
+      },
+      "description": "Run tests and TypeScript build after each spec task completes to catch regressions early.",
+      "enabled": true
+    }
+  ]
+}

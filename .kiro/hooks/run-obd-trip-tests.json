@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run OBD & Trip Tests",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "agent",
+        "prompt": "Run the related Vitest tests for the saved file and fix any failures."
+      },
+      "description": "Run related unit and property-based tests when OBD or trip files are saved, and fix failures.",
+      "matcher": "src/(obd|trip)/.*\\.tsx?$",
+      "enabled": true
+    }
+  ]
+}
