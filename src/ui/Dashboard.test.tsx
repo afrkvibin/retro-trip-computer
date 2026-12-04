@@ -122,6 +122,8 @@ describe('Dashboard', () => {
     expect(dashboard).toHaveClass('dashboard');
     expect(css).toMatch(/\.dashboard\s*\{[^}]*width:\s*100%/);
     expect(css).toMatch(/\.dashboard\s*\{[^}]*overflow:\s*hidden/);
+    expect(css).not.toMatch(/text-overflow:\s*ellipsis/);
+    expect(css).toMatch(/@media \(max-width: 520px\)[\s\S]*\.bottom\s*\{[^}]*grid-template-columns:\s*1fr/);
     expect(css).not.toMatch(/min-width:\s*1[3-9]\d\dpx/);
 
     const viewportWidth = viewport.clientWidth || 1280;

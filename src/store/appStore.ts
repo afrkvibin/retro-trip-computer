@@ -3,6 +3,7 @@ import { TripCalculator, type Frame, type TripState } from '../trip/tripCalculat
 import type { ConnectionState } from '../obd/obdManager';
 import { assembleSummary } from '../insights/assembler';
 import { fetchInsights as requestInsights } from '../insights/llmClient';
+import { emptyDriveProfile, noteFrame, type DriveProfile } from '../insights/offlineEngine';
 
 export type AppMode = 'demo' | 'live';
 export type Theme = 'green' | 'amber';
@@ -24,6 +25,7 @@ export interface AppState {
   theme: Theme;
   units: Units;
   insights: InsightsSlice;
+  driveProfile: DriveProfile;
 }
 
 export interface AppActions {
@@ -59,6 +61,7 @@ export const useAppStore = create<AppState & AppActions>((set, get) => ({
   theme: 'green',
   units: 'metric',
   insights: blankInsights(),
+  driveProfile: emptyDriveProfile(),
 
   setMode: (mode) => set({ mode }),
 
@@ -66,12 +69,13 @@ export const useAppStore = create<AppState & AppActions>((set, get) => ({
 
   processFrame: (frame) => {
     const tripState = calculator.processFrame(frame);
-    set({ currentFrame: frame, tripState });
+    const driveProfile = noteFrame(get().driveProfile, frame);
+    set({ currentFrame: frame, tripState, driveProfile });
   },
 
   resetTrip: () => {
     calculator.reset();
-    set({ ...snapshot(), message: RESET_MESSAGE });
+    set({ ...snapshot(), driveProfile: emptyDriveProfile(), message: RESET_MESSAGE });
   },
 
   setMessage: (message) => set({ message }),
@@ -115,5 +119,6 @@ export function resetAppStore(): void {
     theme: 'green',
     units: 'metric',
     insights: blankInsights(),
+    driveProfile: emptyDriveProfile(),
   });
 }

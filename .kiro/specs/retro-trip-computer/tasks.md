@@ -192,6 +192,15 @@ Build the app in discrete layers, each compilable and testable in isolation: pro
 - [x] 11. Final checkpoint — Full suite green
   - Ensure all tests pass, ask the user if questions arise.
 
+- [x] 12. Phone layout and offline insights
+  - [x] 12.1 Keep trip readouts fully visible around 360–430 px
+    - Stack the trip and insights panels to one column, drop value ellipsis, and show the status line in full instead of a clipped marquee
+    - Leave the 1280×720 grid unchanged
+  - [x] 12.2 Add a deterministic offline insights engine
+    - Rule tips for high-RPM share, lugging, harsh throttle, idle time, coolant warm-up, and cruise efficiency, labelled OFFLINE / LOCAL
+    - Call the LLM only when `VITE_LLM_API_KEY` is set; still show the key hint and do not fetch without it
+    - Unit tests plus a fast-check property test for tip shape and the share rules
+
 ## Notes
 
 - Tasks marked with `*` are optional and can be skipped for a faster MVP
@@ -199,7 +208,7 @@ Build the app in discrete layers, each compilable and testable in isolation: pro
 - Property tests are co-located in `*.property.test.ts` files alongside their unit test counterparts
 - The `encodePID` function in `pidParser.ts` is only for round-trip testing and is not called in the production flow
 - BLE UUID constants in `obdManager.ts` can be overridden via `vite.config.ts` env variables for adapter variants (e.g. `0x18F0` service)
-- The LLM API key is read from `VITE_LLM_API_KEY`; the app functions fully without it (Insights panel shows placeholder)
+- The LLM API key is read from `VITE_LLM_API_KEY`. Without it the insights panel shows offline rule tips and does not call the network
 
 ## Task Dependency Graph
 
