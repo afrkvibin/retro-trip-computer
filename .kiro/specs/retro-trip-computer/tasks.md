@@ -75,43 +75,43 @@ Build the app in discrete layers, each compilable and testable in isolation: pro
 - [x] 4. Checkpoint — Logic layer complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 5. Implement the Insights assembler and LLM client
-  - [-] 5.1 Create `src/insights/assembler.ts`
+- [x] 5. Implement the Insights assembler and LLM client
+  - [x] 5.1 Create `src/insights/assembler.ts`
     - Implement `assembleSummary(state: TripState): string` that produces a plain-English trip summary containing average speed, average RPM (if tracked), average engine load, peak RPM, and total distance
     - _Requirements: 6.1_
 
-  - [~] 5.2 Write unit tests for `assembler.ts`
+  - [x] 5.2 Write unit tests for `assembler.ts`
     - Create `src/insights/assembler.test.ts`
     - Assert that the assembled string contains each required metric value
     - _Requirements: 7.5_
 
-  - [~] 5.3 Write property test for insights assembler field completeness (Property 6)
+  - [x] 5.3 Write property test for insights assembler field completeness (Property 6)
     - Create `src/insights/assembler.property.test.ts`
     - **Property 6: Insights assembler field completeness** — generate random valid `TripState` objects with arbitrary numeric values; call `assembleSummary`; assert the returned string contains string representations of all five required metrics
     - Configure with `{ numRuns: 100 }`
     - **Validates: Requirements 6.1**
 
-  - [-] 5.4 Create `src/insights/llmClient.ts`
+  - [x] 5.4 Create `src/insights/llmClient.ts`
     - Implement `fetchInsights(summary: string): Promise<InsightResult>` using `fetch` POST to the OpenAI Chat Completions endpoint
     - Read API key from `import.meta.env.VITE_LLM_API_KEY`; return `{ ok: false, error: '...' }` immediately when key is absent
     - Enforce a 15-second `AbortController` timeout; catch timeout and network errors as `{ ok: false, error }`
     - Parse `choices[0].message.content` as JSON, extract `tips` array; handle malformed JSON as an error
     - _Requirements: 6.2, 6.3, 6.4, 6.5_
 
-- [ ] 6. Implement the Zustand store and Demo Player
-  - [~] 6.1 Create `src/store/appStore.ts`
+- [x] 6. Implement the Zustand store and Demo Player
+  - [x] 6.1 Create `src/store/appStore.ts`
     - Define `AppMode`, `Theme`, `InsightsStatus` types and `AppState` + `AppActions` interfaces
     - Instantiate a `TripCalculator` outside the store (module-level); use it in `processFrame` action
     - Implement all actions: `setMode`, `setConnectionState`, `processFrame`, `resetTrip`, `setMessage`, `setTheme`, `fetchInsights`
     - `fetchInsights` calls `assembleSummary` then `llmClient.fetchInsights` and updates `insights` slice
     - _Requirements: 1.3, 1.6, 2.6, 4.6, 6.1, 6.3, 6.4_
 
-  - [~] 6.2 Create the sample drive JSON and `src/demo/demoPlayer.ts`
+  - [x] 6.2 Create the sample drive JSON and `src/demo/demoPlayer.ts`
     - Generate `public/sample-drive.json` with ~1200 frames (10 min × 2 Hz) using realistic but synthetic data covering all six PID fields
     - Implement `DemoPlayer` class with `start()`, `stop()`, `reset()` using `setInterval` at 500 ms; loop on last frame; on each tick call `onFrame` callback
     - _Requirements: 1.1, 1.2, 1.4, 1.5_
 
-- [~] 7. Implement the OBD Manager
+- [x] 7. Implement the OBD Manager
   - Create `src/obd/obdManager.ts` implementing the `OBDManager` interface
   - On `connect()`: call `navigator.bluetooth.requestDevice` with the `0xFFF0` service filter; get GATT server, primary service, write (`0xFFF2`) and notify (`0xFFF1`) characteristics; handle `navigator.bluetooth` being undefined by returning an error message
   - Send init commands (`ATZ`, `ATE0`, `ATL0`, `ATSP0`) over the write characteristic, waiting for `"OK"` / `"ELM327"` in the notify buffer
@@ -120,31 +120,31 @@ Build the app in discrete layers, each compilable and testable in isolation: pro
   - Export BLE UUID constants with env-override comments for adapter variants
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6_
 
-- [ ] 8. Build the React UI shell
-  - [~] 8.1 Set up global styles in `src/index.css`
+- [x] 8. Build the React UI shell
+  - [x] 8.1 Set up global styles in `src/index.css`
     - Dark background `#0a0a0a`; import LCD/VFD font (`DS-Digital` or `Share Tech Mono`) via `@font-face` or Google Fonts link
     - Define CSS custom properties for green (`#00FF41`) and amber (`#FFA500`) themes
     - Set up full-viewport CSS Grid layout base
     - _Requirements: 5.1, 5.2_
 
-  - [~] 8.2 Create `src/ui/BarGauge.tsx`
+  - [x] 8.2 Create `src/ui/BarGauge.tsx`
     - Props: `label`, `value`, `max`, `segments` (default 20), `unit`
     - Render N segment divs; fill count = `Math.round((value / max) * segments)`; apply theme colour via CSS custom property
     - Render numeric readout in LCD/VFD font below the gauge
     - _Requirements: 5.3_
 
-  - [~] 8.3 Create `src/ui/ReadoutCell.tsx`
+  - [x] 8.3 Create `src/ui/ReadoutCell.tsx`
     - Props: `label`, `value`, `unit`
     - Render labelled numeric value in LCD/VFD font
     - _Requirements: 5.5_
 
-  - [~] 8.4 Create `src/ui/MessageLine.tsx`
+  - [x] 8.4 Create `src/ui/MessageLine.tsx`
     - Props: `message`
     - Render a fixed-width element (at least 20 character columns) in a dot-matrix style font
     - Implement CSS marquee scroll when message length > 20 characters, static display otherwise
     - _Requirements: 5.4_
 
-  - [~] 8.5 Create `src/ui/InsightsPanel.tsx`
+  - [x] 8.5 Create `src/ui/InsightsPanel.tsx`
     - Subscribe to `insights` slice from the Zustand store
     - Show "Add a VITE_LLM_API_KEY to enable insights" when key absent (passed as prop or env-checked)
     - Show loading indicator and disabled button during `status === 'loading'`
@@ -153,7 +153,7 @@ Build the app in discrete layers, each compilable and testable in isolation: pro
     - Dispatch `fetchInsights()` action on button click
     - _Requirements: 6.2, 6.3, 6.4, 6.5_
 
-  - [~] 8.6 Create `src/ui/Dashboard.tsx`
+  - [x] 8.6 Create `src/ui/Dashboard.tsx`
     - Subscribe to full `AppState` from Zustand store
     - Render six `BarGauge` components (speed 0–255, RPM 0–8000, coolant −40–215, load 0–100, throttle 0–100, fuel 0–100)
     - Render five `ReadoutCell` components (distance, elapsed time formatted as hh:mm:ss, avg speed, current speed, fuel estimate)
@@ -164,32 +164,32 @@ Build the app in discrete layers, each compilable and testable in isolation: pro
     - Apply `data-theme` attribute to root element based on `AppState.theme` for CSS variable switching
     - _Requirements: 1.1, 1.3, 1.6, 2.1, 2.5, 2.6, 5.3, 5.5, 5.6_
 
-  - [~] 8.7 Write smoke tests for UI components
+  - [x] 8.7 Write smoke tests for UI components
     - Create `src/ui/Dashboard.test.tsx`, `BarGauge.test.tsx`, `ReadoutCell.test.tsx`, `MessageLine.test.tsx`
     - Use `@testing-library/react` to confirm each component renders without crashing and shows the expected value or label
     - Mock the Zustand store and OBD manager where needed
     - _Requirements: 7.3_
 
-- [~] 9. Checkpoint — UI components complete
+- [x] 9. Checkpoint — UI components complete
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 10. Wire everything together and integrate
-  - [~] 10.1 Update `src/main.tsx` and `src/App.tsx`
+- [x] 10. Wire everything together and integrate
+  - [x] 10.1 Update `src/main.tsx` and `src/App.tsx`
     - Mount `Dashboard` as the root component
     - Confirm demo playback starts automatically on first render (no user action required)
     - _Requirements: 1.1, 1.2_
 
-  - [~] 10.2 Write a Vitest integration test for demo playback
+  - [x] 10.2 Write a Vitest integration test for demo playback
     - Create `src/demo/demoPlayer.test.ts`
     - Run `DemoPlayer` for a few ticks against a short in-memory frame array
     - Assert that the store's `tripState.distanceKm` grows after several frames and that playback loops correctly
     - _Requirements: 1.2, 1.4, 4.1_
 
-  - [~] 10.3 Verify 1280×720 layout constraint
+  - [x] 10.3 Verify 1280×720 layout constraint
     - Add a Vitest + jsdom test or manual smoke check that the `Dashboard` renders all six gauges and five readouts in the DOM without overflow at a 1280 px container width
     - _Requirements: 5.6_
 
-- [~] 11. Final checkpoint — Full suite green
+- [x] 11. Final checkpoint — Full suite green
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

@@ -7,15 +7,26 @@ const MODEL = 'gpt-4o-mini';
 const TIMEOUT_MS = 15_000;
 
 const SYSTEM_PROMPT =
-  'You are a driving coach. Analyze the trip data and return exactly JSON in format: {"tips": ["...", "...", "..."]}. Include at least 2 driving-style tips and 1 NVH tip about engine sound/vibration patterns.';
+  'You are a driving coach. Given a trip summary, return exactly JSON of the form {"tips": ["...", "...", "..."]}. ' +
+  'Include at least two plain-language tips about driving style (acceleration smoothness, speed consistency) ' +
+  'and at least one tip about engine sound or NVH patterns (lugging at low RPM, high-RPM drone).';
 
+export function hasLlmApiKey(): boolean {
+  return Boolean(import.meta.env.VITE_LLM_API_KEY);
+}
+
+/**
+ * POST a trip summary to the OpenAI Chat Completions API.
+ * Returns immediately when VITE_LLM_API_KEY is unset. Network failures,
+ * non-JSON bodies, and the 15s abort are all returned as { ok: false }.
+ */
 export async function fetchInsights(summary: string): Promise<InsightResult> {
   const apiKey = import.meta.env.VITE_LLM_API_KEY;
 
   if (!apiKey) {
     return {
       ok: false,
-      error: 'No API key configured. Add VITE_LLM_API_KEY to enable insights.',
+      error: 'Add a VITE_LLM_API_KEY to enable insights',
     };
   }
 
@@ -40,8 +51,6 @@ export async function fetchInsights(summary: string): Promise<InsightResult> {
       }),
     });
 
-    clearTimeout(timeoutId);
-
     if (!response.ok) {
       return {
         ok: false,
@@ -49,36 +58,55 @@ export async function fetchInsights(summary: string): Promise<InsightResult> {
       };
     }
 
-    const data = await response.json();
-    const content: string = data?.choices?.[0]?.message?.content;
-
-    if (typeof content !== 'string') {
+    const data: unknown = await response.json();
+    const content = readContent(data);
+    if (content === null) {
       return { ok: false, error: 'Unexpected response format from API.' };
     }
 
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(content);
-    } catch {
-      return { ok: false, error: 'Could not parse JSON response from API.' };
-    }
-
-    const tips = (parsed as Record<string, unknown>)?.tips;
-    if (!Array.isArray(tips)) {
-      return { ok: false, error: 'Response did not contain a tips array.' };
-    }
-
-    return { ok: true, tips: tips as string[] };
+    return parseTips(content);
   } catch (err) {
-    clearTimeout(timeoutId);
-
-    if (err instanceof DOMException && err.name === 'AbortError') {
-      return { ok: false, error: 'Insights request timed out. Please try again.' };
+    if (isAbortError(err)) {
+      return { ok: false, error: 'Insights unavailable — try again' };
     }
-
     return {
       ok: false,
       error: err instanceof Error ? err.message : 'Network error. Please try again.',
     };
+  } finally {
+    clearTimeout(timeoutId);
   }
+}
+
+function readContent(data: unknown): string | null {
+  if (!data || typeof data !== 'object') return null;
+  const choices = (data as { choices?: unknown }).choices;
+  if (!Array.isArray(choices) || choices.length === 0) return null;
+  const message = (choices[0] as { message?: { content?: unknown } }).message;
+  return typeof message?.content === 'string' ? message.content : null;
+}
+
+function parseTips(content: string): InsightResult {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(content);
+  } catch {
+    return { ok: false, error: 'Could not parse JSON response from API.' };
+  }
+
+  const tips = (parsed as { tips?: unknown } | null)?.tips;
+  if (!Array.isArray(tips)) {
+    return { ok: false, error: 'Response did not contain a tips array.' };
+  }
+
+  const clean = tips.filter((tip): tip is string => typeof tip === 'string' && tip.trim().length > 0);
+  if (clean.length === 0) {
+    return { ok: false, error: 'Response did not contain a tips array.' };
+  }
+
+  return { ok: true, tips: clean };
+}
+
+function isAbortError(err: unknown): boolean {
+  return typeof err === 'object' && err !== null && 'name' in err && err.name === 'AbortError';
 }
